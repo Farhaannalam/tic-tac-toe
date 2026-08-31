@@ -16,6 +16,7 @@ const winPatterns = [
 
 boxes.forEach((box) => {
     box.addEventListener("click", () => {
+
         if (box.innerText !== "") {
             return;
         }
@@ -33,13 +34,15 @@ boxes.forEach((box) => {
 });
 
 const checkWinner = () => {
+
     for (let pattern of winPatterns) {
+
         let pos1 = boxes[pattern[0]].innerText;
         let pos2 = boxes[pattern[1]].innerText;
         let pos3 = boxes[pattern[2]].innerText;
 
         if (pos1 !== "" && pos1 === pos2 && pos2 === pos3) {
-            alert(`${pos1} wins!`);
+            alert(pos1 + " wins!");
             disableBoxes();
             return;
         }
@@ -65,6 +68,7 @@ const disableBoxes = () => {
 };
 
 const resetGame = () => {
+
     turnO = true;
 
     boxes.forEach((box) => {
