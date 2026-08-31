@@ -1,7 +1,7 @@
 let boxes = document.querySelectorAll(".box");
-let reset8tn = document.querySelector("#reset-btn");
+let resetBtn = document.querySelector("#reset-btn");
 
-let turn0 = true; //playerX, playerO
+let turnO = true; // true = O, false = X
 
 const winPatterns = [
     [0, 1, 2],
@@ -14,6 +14,63 @@ const winPatterns = [
     [6, 7, 8]
 ];
 
-boxes.forEach((box)) => {
-    box.addEventListener("click", ()) =>
-}
+boxes.forEach((box) => {
+    box.addEventListener("click", () => {
+        if (box.innerText !== "") {
+            return;
+        }
+
+        if (turnO) {
+            box.innerText = "O";
+            turnO = false;
+        } else {
+            box.innerText = "X";
+            turnO = true;
+        }
+
+        checkWinner();
+    });
+});
+
+const checkWinner = () => {
+    for (let pattern of winPatterns) {
+        let pos1 = boxes[pattern[0]].innerText;
+        let pos2 = boxes[pattern[1]].innerText;
+        let pos3 = boxes[pattern[2]].innerText;
+
+        if (pos1 !== "" && pos1 === pos2 && pos2 === pos3) {
+            alert(`${pos1} wins!`);
+            disableBoxes();
+            return;
+        }
+    }
+
+    let draw = true;
+
+    boxes.forEach((box) => {
+        if (box.innerText === "") {
+            draw = false;
+        }
+    });
+
+    if (draw) {
+        alert("It's a draw!");
+    }
+};
+
+const disableBoxes = () => {
+    boxes.forEach((box) => {
+        box.disabled = true;
+    });
+};
+
+const resetGame = () => {
+    turnO = true;
+
+    boxes.forEach((box) => {
+        box.innerText = "";
+        box.disabled = false;
+    });
+};
+
+resetBtn.addEventListener("click", resetGame);
